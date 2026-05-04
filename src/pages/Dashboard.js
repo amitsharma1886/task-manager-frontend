@@ -23,7 +23,6 @@ function Dashboard() {
 
   const token = localStorage.getItem("token");
   const role = localStorage.getItem("role");
-  const currentUserId = localStorage.getItem("userId");
 
   const navigate = useNavigate();
 
@@ -58,8 +57,10 @@ const handleLogout = () => {
   };
 
   useEffect(() => {
-    if (BASE_URL) fetchData();
-  }, [BASE_URL]);
+  if (projects.length > 0 && !projectId) {
+    setProjectId(projects[0]._id);
+  }
+}, [projects, projectId]);
 
   useEffect(() => {
     if (projects.length > 0 && !projectId) {

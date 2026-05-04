@@ -63,10 +63,8 @@ const handleLogout = () => {
 }, [projects, projectId]);
 
   useEffect(() => {
-    if (projects.length > 0 && !projectId) {
-      setProjectId(projects[0]._id);
-    }
-  }, [projects]);
+  if (BASE_URL) fetchData();
+}, [BASE_URL]);
 
   const createProject = async () => {
     if (!projectName) return alert("Enter project name");
